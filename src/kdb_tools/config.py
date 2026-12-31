@@ -46,7 +46,7 @@ def settings_from(cfg: Config) -> dict:
 
 
 def model_from(cfg: Config):
-    """A Pydantic AI model for the server. Needs the agent extra: kdb-tools[agent]."""
+    """A Pydantic AI model for the server. Needs the agent extra: evidence-grounding[agent]."""
     from pydantic_ai.models.openai import OpenAIChatModel
     from pydantic_ai.providers.openai import OpenAIProvider
 
