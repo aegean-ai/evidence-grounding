@@ -18,7 +18,7 @@ def run(*args):
 def test_okf_mcp_without_its_extra_says_what_to_install(tmp_path):
     out = run(str(tmp_path))
     assert out.returncode != 0
-    assert "okf-ground[mcp]" in out.stdout + out.stderr and "Traceback" not in out.stderr
+    assert "evidence-grounding[mcp]" in out.stdout + out.stderr and "Traceback" not in out.stderr
 
 
 def test_okf_mcp_help_works_without_its_extra():

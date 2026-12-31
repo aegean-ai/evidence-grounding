@@ -1,4 +1,4 @@
-"""okf-mcp: the kDB tools over MCP, for agents in any framework. Needs the mcp extra: okf-ground[mcp].
+"""okf-mcp: the kDB tools over MCP, for agents in any framework. Needs the mcp extra: evidence-grounding[mcp].
 
     okf-mcp kdb                      # stdio, for a local agent
     claude mcp add kdb -- okf-mcp kdb
@@ -35,7 +35,7 @@ from .tools import KdbTools, ToolInputError
 from .validate import find_config
 
 TOOL = "okf-mcp"
-MISSING = "this command needs the mcp extra: pip install 'okf-ground[mcp]'"
+MISSING = "this command needs the mcp extra: pip install 'evidence-grounding[mcp]'"
 CLIENT = "mcp-client"  # the model logged for a caller that names none: an MCP caller is an agent
 
 
@@ -56,7 +56,7 @@ def server(root: Path, profiles=None, ctx: Context | None = None) -> MCPServer:
     if MCPServer is None:
         raise ModuleNotFoundError(MISSING, name="mcp")
     kt = KdbTools(root, profiles, ctx)
-    srv = MCPServer("okf-ground", instructions=(
+    srv = MCPServer("evidence-grounding", instructions=(
         "Tools for one kDB bundle. find_quote and find_value say where a sentence or a table value is in a PDF, "
         "and find_cell which spreadsheet cells hold a value, the way okf-ground looks for them. check_pages runs okf-validate and okf-ground on the pages you name. "
         "With a lake, list_classes and get_class read the types, query_objects and get_object read rows, actions lists the "

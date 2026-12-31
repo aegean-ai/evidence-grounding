@@ -440,6 +440,68 @@ wheels = [
 ]
 
 [[package]]
+name = "evidence-grounding"
+version = "0.6.0"
+source = { editable = "." }
+dependencies = [
+    { name = "duckdb" },
+    { name = "openpyxl" },
+    { name = "pdfplumber" },
+    { name = "pillow" },
+    { name = "pydantic" },
+    { name = "pypdf" },
+    { name = "pytz" },
+    { name = "pyyaml" },
+]
+
+[package.optional-dependencies]
+agent = [
+    { name = "pydantic-ai-slim", extra = ["openai"] },
+]
+mcp = [
+    { name = "mcp" },
+]
+s3 = [
+    { name = "boto3" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "mcp" },
+    { name = "pillow" },
+    { name = "pydantic-ai-slim" },
+    { name = "pypdf" },
+    { name = "pytest" },
+    { name = "reportlab" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "boto3", marker = "extra == 's3'", specifier = ">=1.35" },
+    { name = "duckdb", specifier = ">=2.0,<3" },
+    { name = "mcp", marker = "extra == 'mcp'", specifier = ">=2.3,<3" },
+    { name = "openpyxl", specifier = ">=3.1" },
+    { name = "pdfplumber", specifier = ">=0.11" },
+    { name = "pillow", specifier = ">=13" },
+    { name = "pydantic", specifier = ">=2.7" },
+    { name = "pydantic-ai-slim", extras = ["openai"], marker = "extra == 'agent'", specifier = ">=2.58,<3" },
+    { name = "pypdf", specifier = ">=5" },
+    { name = "pytz", specifier = ">=2024.1" },
+    { name = "pyyaml", specifier = ">=6" },
+]
+provides-extras = ["agent", "mcp", "s3"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mcp", specifier = ">=2.3,<3" },
+    { name = "pillow", specifier = ">=13" },
+    { name = "pydantic-ai-slim", specifier = ">=2.58,<3" },
+    { name = "pypdf", specifier = ">=5" },
+    { name = "pytest", specifier = ">=8" },
+    { name = "reportlab", specifier = ">=4" },
+]
+
+[[package]]
 name = "genai-prices"
 version = "0.1.13"
 source = { registry = "https://pypi.org/simple" }
@@ -721,68 +783,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/9e/2d/7c251e34207f6c51000312fc8839111ac45cfe02023f90b44e7f1051dd8e/mcp_types-2.3.0.tar.gz", hash = "sha256:d1e46549edb35ee19a94940fcee6d1addd7e589ab7ea92dda83f5d84781fc362", size = 65898, upload-time = "2026-10-02T22:06:57.863Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ce/48/32583066b155bb5d4507e7887dc88ee23118cc4de8e2a12870c49719e2a8/mcp_types-2.3.0-py3-none-any.whl", hash = "sha256:968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d", size = 69108, upload-time = "2026-10-02T22:06:54.099Z" },
-]
-
-[[package]]
-name = "okf-ground"
-version = "0.6.0"
-source = { editable = "." }
-dependencies = [
-    { name = "duckdb" },
-    { name = "openpyxl" },
-    { name = "pdfplumber" },
-    { name = "pillow" },
-    { name = "pydantic" },
-    { name = "pypdf" },
-    { name = "pytz" },
-    { name = "pyyaml" },
-]
-
-[package.optional-dependencies]
-agent = [
-    { name = "pydantic-ai-slim", extra = ["openai"] },
-]
-mcp = [
-    { name = "mcp" },
-]
-s3 = [
-    { name = "boto3" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "mcp" },
-    { name = "pillow" },
-    { name = "pydantic-ai-slim" },
-    { name = "pypdf" },
-    { name = "pytest" },
-    { name = "reportlab" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "boto3", marker = "extra == 's3'", specifier = ">=1.35" },
-    { name = "duckdb", specifier = ">=2.0,<3" },
-    { name = "mcp", marker = "extra == 'mcp'", specifier = ">=2.3,<3" },
-    { name = "openpyxl", specifier = ">=3.1" },
-    { name = "pdfplumber", specifier = ">=0.11" },
-    { name = "pillow", specifier = ">=13" },
-    { name = "pydantic", specifier = ">=2.7" },
-    { name = "pydantic-ai-slim", extras = ["openai"], marker = "extra == 'agent'", specifier = ">=2.58,<3" },
-    { name = "pypdf", specifier = ">=5" },
-    { name = "pytz", specifier = ">=2024.1" },
-    { name = "pyyaml", specifier = ">=6" },
-]
-provides-extras = ["agent", "mcp", "s3"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "mcp", specifier = ">=2.3,<3" },
-    { name = "pillow", specifier = ">=13" },
-    { name = "pydantic-ai-slim", specifier = ">=2.58,<3" },
-    { name = "pypdf", specifier = ">=5" },
-    { name = "pytest", specifier = ">=8" },
-    { name = "reportlab", specifier = ">=4" },
 ]
 
 [[package]]

@@ -188,7 +188,7 @@ class LocalStore(Store):
 
 
 class S3Store(Store):
-    """An S3-compatible bucket such as RustFS or R2. Needs the s3 extra: okf-ground[s3]."""
+    """An S3-compatible bucket such as RustFS or R2. Needs the s3 extra: evidence-grounding[s3]."""
 
     def __init__(self, endpoint: str, bucket: str, key: str, secret: str):
         import boto3

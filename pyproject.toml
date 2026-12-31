@@ -1,5 +1,5 @@
 [project]
-name = "okf-ground"
+name = "evidence-grounding"
 version = "0.6.0"
 description = "Check that every quote and value in an Open Knowledge Format (OKF) bundle is really in the PDF or spreadsheet it cites"
 readme = "README.md"
@@ -25,8 +25,9 @@ mcp = ["mcp>=2.3,<3"]  # okf-mcp: the same tools over MCP
 s3 = ["boto3>=1.35"]  # kdb_tools.lake.S3Store: media in an S3-compatible bucket
 
 [project.urls]
-Repository = "https://github.com/aegean-ai/kdb-tools"
-Issues = "https://github.com/aegean-ai/kdb-tools/issues"
+Homepage = "https://github.com/aegean-ai/evidence-grounding"
+Repository = "https://github.com/aegean-ai/evidence-grounding"
+Issues = "https://github.com/aegean-ai/evidence-grounding/issues"
 
 [project.scripts]
 okf-validate = "kdb_tools.validate:main"

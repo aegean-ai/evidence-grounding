@@ -1,1 +1,1 @@
-"""Store and check a kDB. The package on PyPI is okf-ground."""
+"""Store and check a kDB. The package on PyPI is evidence-grounding."""

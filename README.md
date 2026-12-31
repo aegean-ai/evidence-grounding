@@ -1,19 +1,19 @@
-# okf-ground
+# evidence-grounding
 
-`okf-ground` checks that every sentence and table value an agent or a person cites is really in the
+This package checks that every sentence and table value an agent or a person cites is really in the
 PDF or spreadsheet, on the page and in the box they name. It works on
 [Open Knowledge Format (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
 bundles and never calls a model.
 
 ```bash
-pip install okf-ground
+pip install evidence-grounding
 okf-validate path/to/bundle
 okf-ground path/to/bundle
 ```
 
 Up to version 0.5.2 this package was called `kdb-tools`. The commands and the import name `kdb_tools`
 are the same. Existing projects that pin a tag up to `v0.5.1` keep working; to move to 0.6.0 or
-later, change the dependency name from `kdb-tools` to `okf-ground`. Don't install both in one
+later, change the dependency name from `kdb-tools` to `evidence-grounding`. Don't install both in one
 environment, because they hold the same module. The kDB (Knowledge DB) described here has no
 connection to kdb+ or to KX.
 
@@ -128,8 +128,8 @@ rows of any class.
 
 | Install | Use |
 |---|---|
-| `okf-ground[agent]` | `kdb_tools.agent.toolset(Path("kdb"), ctx=ctx)` is a Pydantic AI toolset: `Agent(model, toolsets=[toolset(root, ctx=ctx)])` |
-| `okf-ground[mcp]` | `okf-mcp kdb` serves the same tools over MCP on stdio, for an agent in any framework. With a `[lake]` it adds the lake and action tools. It treats every caller as an agent and logs `--model`, or `mcp-client` when you give none. `--person` turns that off, for a server you run for yourself |
+| `evidence-grounding[agent]` | `kdb_tools.agent.toolset(Path("kdb"), ctx=ctx)` is a Pydantic AI toolset: `Agent(model, toolsets=[toolset(root, ctx=ctx)])` |
+| `evidence-grounding[mcp]` | `okf-mcp kdb` serves the same tools over MCP on stdio, for an agent in any framework. With a `[lake]` it adds the lake and action tools. It treats every caller as an agent and logs `--model`, or `mcp-client` when you give none. `--person` turns that off, for a server you run for yourself |
 
 Both wrap the functions in `kdb_tools.tools`, which need neither extra.
 
@@ -142,15 +142,15 @@ reads a few pages of a PDF or one sheet of a spreadsheet and returns your own ou
 quote or cell value in that output is checked against the document, and the model is sent back
 to fix the ones that are not there. `kdb_tools.agent.ask_agent` answers a question from the kDB
 alone and sends back any claim that cites a source its page does not have. Writing the rows is
-left to each project; the Physical AI kDB starter also has an ask agent that reads rows. [`docs/design.md`](https://github.com/aegean-ai/kdb-tools/blob/main/docs/design.md) has the details.
+left to each project; the Physical AI kDB starter also has an ask agent that reads rows. [`docs/design.md`](https://github.com/aegean-ai/evidence-grounding/blob/main/docs/design.md) has the details.
 
 ## Profiles
 
 Each course project that builds a kDB ships a profile: rules for its own pages, rules for the
 rows of its lake (`check_rows`, run by `okf-validate` when it has a lake), and its seed specs. Installing the project's repository installs this package and the profile, so the
 commands check that project's rules. With no profile installed, the commands check the core
-rules only. [`docs/design.md`](https://github.com/aegean-ai/kdb-tools/blob/main/docs/design.md) describes the rules, the bundle layout and the
-profile interface, and [`docs/split.md`](https://github.com/aegean-ai/kdb-tools/blob/main/docs/split.md) records why this package was split out
+rules only. [`docs/design.md`](https://github.com/aegean-ai/evidence-grounding/blob/main/docs/design.md) describes the rules, the bundle layout and the
+profile interface, and [`docs/split.md`](https://github.com/aegean-ai/evidence-grounding/blob/main/docs/split.md) records why this package was split out
 of the Physical AI kDB project.
 
 | Project | Profile |
