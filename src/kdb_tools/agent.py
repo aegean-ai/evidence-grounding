@@ -1,4 +1,4 @@
-"""The common agent parts for a kDB project, on Pydantic AI. Needs the agent extra: kdb-tools[agent].
+"""The common agent parts for a kDB project, on Pydantic AI. Needs the agent extra: okf-ground[agent].
 
 toolset(root) gives an agent the kDB checks as tools:
 

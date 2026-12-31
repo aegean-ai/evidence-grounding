@@ -1,4 +1,4 @@
-"""okf-mcp: the kDB tools over MCP, for agents in any framework. Needs the mcp extra: kdb-tools[mcp].
+"""okf-mcp: the kDB tools over MCP, for agents in any framework. Needs the mcp extra: okf-ground[mcp].
 
     okf-mcp kdb                      # stdio, for a local agent
     claude mcp add kdb -- okf-mcp kdb
@@ -19,8 +19,13 @@ import getpass
 from dataclasses import asdict
 from pathlib import Path
 
-from mcp.server.mcpserver import MCPServer
-from mcp.server.mcpserver.exceptions import ToolError
+try:
+    from mcp.server.mcpserver import MCPServer
+    from mcp.server.mcpserver.exceptions import ToolError
+except ModuleNotFoundError as e:
+    if (e.name or "").split(".")[0] != "mcp":
+        raise
+    MCPServer = None  # a basic install: main() says what to install
 
 from . import lake as L
 from . import profile as P
@@ -30,6 +35,7 @@ from .tools import KdbTools, ToolInputError
 from .validate import find_config
 
 TOOL = "okf-mcp"
+MISSING = "this command needs the mcp extra: pip install 'okf-ground[mcp]'"
 CLIENT = "mcp-client"  # the model logged for a caller that names none: an MCP caller is an agent
 
 
@@ -47,8 +53,10 @@ def _located(call):
 
 
 def server(root: Path, profiles=None, ctx: Context | None = None) -> MCPServer:
+    if MCPServer is None:
+        raise ModuleNotFoundError(MISSING, name="mcp")
     kt = KdbTools(root, profiles, ctx)
-    srv = MCPServer("kdb-tools", instructions=(
+    srv = MCPServer("okf-ground", instructions=(
         "Tools for one kDB bundle. find_quote and find_value say where a sentence or a table value is in a PDF, "
         "and find_cell which spreadsheet cells hold a value, the way okf-ground looks for them. check_pages runs okf-validate and okf-ground on the pages you name. "
         "With a lake, list_classes and get_class read the types, query_objects and get_object read rows, actions lists the "
@@ -147,6 +155,8 @@ def main(argv: list[str] | None = None) -> int:
     who.add_argument("--person", action="store_true",
                      help="a person calls the tools, not an agent: for a server you run for yourself")
     args = parser.parse_args(argv)
+    if MCPServer is None:
+        return fail(TOOL, MISSING)
     if not args.bundle.is_dir():
         return fail(TOOL, f"{args.bundle} is not a directory")
     profiles = P.installed(args.profile)

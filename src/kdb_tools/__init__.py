@@ -1,1 +1,1 @@
-"""Checks for the Physical AI kDB project."""
+"""Store and check a kDB. The package on PyPI is okf-ground."""
